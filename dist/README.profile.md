@@ -2,7 +2,7 @@
 
 **主业是 Ruby on Rails 与 TypeScript / JavaScript：社区、交易系统、分布式运行时。近年也在用 Crystal 重写一套 UI 基础设施。**
 
-[GitHub](https://github.com/ShiningRay) · [X / Twitter](https://x.com/ShiningRay) · [作品集](https://shiningray.github.io/) · English version → [README.en.md](README.en.md)
+[GitHub](https://github.com/ShiningRay) · [X / Twitter](https://x.com/ShiningRay) · [B站](https://space.bilibili.com/25601371) · [微博](https://weibo.com/shiningray) · [作品集](https://shiningray.github.io/) · English version → [README.en.md](README.en.md)
 
 `50 个原创仓库` · `58 stars` · `8 种语言`
 

@@ -57,7 +57,7 @@ export GITHUB_TOKEN=…  # 或显式给一个（CI 里用 secrets.GITHUB_TOKEN�
 | `site.description` / `descriptionEn` | 两个语言各自的 SEO 描述 |
 | `site.bubble` / `bubbleEn` | 头像旁气泡里的问候语 |
 | `site.tagline` / `taglineEn` | 气泡下的第二行 |
-| `site.links` | 首屏社交链接（GitHub / X / 博客…），`kind: "github"` 会接管导航按钮 |
+| `site.links` | 首屏社交链接（GitHub / X / B站 / 微博…）：`label`、可选 `labelEn`、`href`、`kind`；全部渲染为顶部按钮，`kind: "github"` 同时接管 GitHub 主页按钮 |
 | `siteUrl` | 部署后的地址，写进 `canonical`、Profile README |
 | `games` | 「在玩」区：`id`、`name`/`nameEn`、`tag`/`tagEn`、`color`。`id` 同时决定用哪个像素徽标，见下表 |
 | `legacy` | 「曾经」区（已下线产品）：`domain`、`name`/`nameEn`、`blurb`/`blurbEn`、`role`/`roleEn`、`years`、`color`；`years` 留空则不显示。链接自动指向 `web.archive.org/web/*/{domain}`。可选 `shot`：本地图片路径（见下） |

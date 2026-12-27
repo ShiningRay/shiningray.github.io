@@ -16,6 +16,18 @@
         "label": "X / Twitter",
         "href": "https://x.com/ShiningRay",
         "kind": "x"
+      },
+      {
+        "label": "B站",
+        "labelEn": "Bilibili",
+        "href": "https://space.bilibili.com/25601371",
+        "kind": "bilibili"
+      },
+      {
+        "label": "微博",
+        "labelEn": "Weibo",
+        "href": "https://weibo.com/shiningray",
+        "kind": "weibo"
       }
     ],
     "titleEn": "ShiningRay · Code Force",

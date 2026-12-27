@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .brand svg{color:var(--pink);flex:none}
 .brand-cn{font-weight:800;letter-spacing:-.01em}
 .brand-en{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.top-links{display:flex;align-items:center;gap:10px}
+.top-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .btn{
   display:inline-flex;align-items:center;gap:8px; padding:9px 15px;
   border:2px solid var(--line2); background:var(--panel); color:var(--ink);
@@ -391,6 +391,13 @@ section{margin-top:clamp(46px,7vw,84px)}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr}
 }
+@media (max-width:760px){
+  .top{flex-wrap:wrap;row-gap:10px}
+  .top-links{flex:1 1 100%;order:2;gap:8px;justify-content:flex-start}
+  .lang{order:1;margin-left:auto}
+  .top-links .btn{padding:7px 11px;font-size:11.5px}
+  .lang button{padding:7px 10px;font-size:11.5px}
+}
 @media (max-width:640px){
   .top{padding:11px 14px}
   .brand-en{display:none}
@@ -399,6 +406,11 @@ section{margin-top:clamp(46px,7vw,84px)}
   .field.search{flex:1 1 100%}
   .toolbar .field:not(.search){flex:1}
   h1{font-size:34px}
+}
+@media (max-width:360px){
+  .top-links{gap:6px}
+  .top-links .btn{padding:6px 9px;font-size:11px}
+  .lang button{padding:6px 8px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -415,14 +427,11 @@ section{margin-top:clamp(46px,7vw,84px)}
     <span class="brand-cn">__BRAND__</span>
     <span class="brand-en">__BRAND_EN__</span>
   </a>
-  <nav class="top-links">
-    <a class="btn" id="navGithub" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" id="navX" target="_blank" rel="noopener">X</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="zh">中文</button>
-      <button type="button" data-lang="en">EN</button>
-    </div>
-  </nav>
+  <nav class="top-links" id="navSocial" aria-label="社交链接"></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
 </header>
 
 <main id="top">
@@ -641,10 +650,15 @@ const DATA = /*__DATA__*/ null;
     $('#footGen').textContent = `${T('generated')} · ${D.owner.login}`;
     $('#footUpdated').textContent = `${T('updated')} ${month(D.stats.lastUpdate || D.generatedAt)}`;
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    const gh = (D.site.links || []).find((l) => l.kind === 'github') || { href: HOST };
-    const x = (D.site.links || []).find((l) => l.kind === 'x');
-    $('#navGithub').href = $('#ctaGithub').href = gh.href;
-    if (x) { $('#navX').href = x.href; $('#navX').hidden = false; } else $('#navX').hidden = true;
+    const links = (D.site.links || []).filter((l) => l && l.href);
+    const gh = links.find((l) => l.kind === 'github') || { href: HOST };
+    $('#ctaGithub').href = gh.href;
+    const navLinks = links.some((l) => l.kind === 'github')
+      ? links
+      : [{ label: 'GitHub', href: HOST }, ...links];
+    $('#navSocial').innerHTML = navLinks
+      .map((l) => `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(L(l, 'label'))}</a>`)
+      .join('');
   }
 
 /* ---------- 在玩的游戏 ---------- */

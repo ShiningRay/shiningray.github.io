@@ -86,7 +86,7 @@ async function main() {
     L.push(`**${lede}**`, '');
     L.push(
       [
-        ...(site.links || []).map((l) => `[${l.label}](${l.href})`),
+        ...(site.links || []).map((l) => `[${en ? l.labelEn || l.label : l.label}](${l.href})`),
         siteUrl ? `[${c.site}](${siteUrl}${en ? '?lang=en' : ''})` : '',
         c.other,
       ]
