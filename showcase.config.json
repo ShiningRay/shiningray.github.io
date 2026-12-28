@@ -28,6 +28,12 @@
         "labelEn": "Weibo",
         "href": "https://weibo.com/shiningray",
         "kind": "weibo"
+      },
+      {
+        "label": "TapTap",
+        "labelEn": "TapTap",
+        "href": "https://play.taptap.com/@shiningray",
+        "kind": "taptap"
       }
     ],
     "titleEn": "ShiningRay · Code Force",

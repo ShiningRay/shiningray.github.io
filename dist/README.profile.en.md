@@ -2,7 +2,7 @@
 
 **Main work in Ruby on Rails and TypeScript/JavaScript: communities, trading systems, distributed runtimes. Lately rebuilding UI infrastructure in Crystal.**
 
-[GitHub](https://github.com/ShiningRay) · [X / Twitter](https://x.com/ShiningRay) · [Bilibili](https://space.bilibili.com/25601371) · [Weibo](https://weibo.com/shiningray) · [Showcase](https://shiningray.github.io/?lang=en) · 中文版本 → [README.md](README.md)
+[GitHub](https://github.com/ShiningRay) · [X / Twitter](https://x.com/ShiningRay) · [Bilibili](https://space.bilibili.com/25601371) · [Weibo](https://weibo.com/shiningray) · [TapTap](https://play.taptap.com/@shiningray) · [Showcase](https://shiningray.github.io/?lang=en) · 中文版本 → [README.md](README.md)
 
 `50 original repos` · `58 stars` · `8 languages`
 
